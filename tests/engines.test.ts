@@ -7,11 +7,11 @@ import { getPlace, PLACES } from '../src/data/places'
 import { personalityProfile } from '../src/engines/personality'
 import { MBTI_TYPES } from '../src/types'
 
-const sample = { date: '2002-10-03', time: '02:00', placeId: 'guangzhou', mbti: 'ENFJ' as const }
+const sample = { date: '1997-07-24', time: '18:45', placeId: 'chengdu', mbti: 'ISTP' as const }
 
 describe('numerology', () => {
   it('calculates the public sample life path', () => {
-    expect(calculateNumerology('2002-10-03').lifePath).toBe(8)
+    expect(calculateNumerology('1997-07-24').lifePath).toBe(3)
   })
   it('preserves master numbers', () => {
     expect(reduceNumber(29)).toBe(11)
@@ -20,7 +20,7 @@ describe('numerology', () => {
 })
 
 describe('tarot project convention', () => {
-  it.each([[2026, 14, 'Temperance'], [2027, 6, 'The Lovers'], [2028, 7, 'The Chariot']])(
+  it.each([[2026, 14, 'Temperance'], [2027, 15, 'The Devil'], [2028, 16, 'The Tower']])(
     '%i maps to card %i',
     (year, number, name) => {
       expect(yearCard(sample.date, year)).toMatchObject({ number, name })
@@ -36,7 +36,7 @@ describe('timezone and validation', () => {
   it('converts a cross-zone instant using IANA rules', () => {
     const result = calculateTime({ ...sample, placeId: 'new-york' }, getPlace('new-york'))
     expect(result.timezone).toBe('America/New_York')
-    expect(result.utcIso).toContain('06:00:00')
+    expect(result.utcIso).toContain('22:45:00')
   })
   it('rejects a nonexistent DST wall time', () => {
     expect(() => calculateTime(
@@ -60,7 +60,7 @@ describe('timezone and validation', () => {
     }
     const report = generateDestinyReport({ ...sample, placeId: 'custom', customPlace: custom, startMonth: '2026-01' }, new Date('2026-01-01T00:00:00Z'))
     expect(report.place).toEqual(custom)
-    expect(report.time.utcIso).toContain('17:00:00')
+    expect(report.time.utcIso).toContain('09:45:00')
     expect(() => generateDestinyReport({ ...sample, placeId: 'custom', customPlace: { ...custom, timezone: 'Invalid/Zone' } })).toThrow()
   })
 })

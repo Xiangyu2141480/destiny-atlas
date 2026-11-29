@@ -30,7 +30,7 @@ npm install
 npm run dev
 ```
 
-Node.js 20+ is required. The public sample is prefilled: `2002-10-03 02:00 / Guangzhou / ENFJ`.
+Node.js 20+ is required. The fictional demo sample is prefilled: `1997-07-24 18:45 / Chengdu / ISTP`.
 
 ## Development and verification
 

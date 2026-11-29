@@ -4,6 +4,14 @@ import App from '../src/App'
 import { selectDetailedReport } from './helpers'
 
 describe('application flow', () => {
+  it('prefills the fictional public sample', () => {
+    render(<App />)
+    expect(screen.getByLabelText(/出生日期/)).toHaveValue('1997-07-24')
+    expect(screen.getByLabelText(/出生时间/)).toHaveValue('18:45')
+    expect(screen.getByRole('button', { name: '选择出生城市' })).toHaveTextContent('成都 / Chengdu')
+    expect(screen.getByRole('button', { name: '选择 MBTI' })).toHaveTextContent('ISTP')
+  })
+
   it('lets the user pause and resume continuous motion', () => {
     render(<App />)
     const pause = screen.getByRole('button', { name: '暂停动态' })
@@ -36,13 +44,13 @@ describe('application flow', () => {
     fireEvent.click(screen.getByRole('button', { name: /生成我的命运图谱/ }))
     selectDetailedReport()
     expect(screen.getByText('Your Next 24 Months')).toBeInTheDocument()
-    expect(screen.getByText('生命路径').parentElement).toHaveTextContent('8')
+    expect(screen.getByText('生命路径').parentElement).toHaveTextContent('3')
     expect(screen.getByText(/年度牌 节制/)).toBeInTheDocument()
     expect(screen.getByLabelText('选择要预览的人格插画').children).toHaveLength(16)
-    expect(screen.getByRole('button', { name: '预览 ENFJ 外交家插画' })).toHaveClass('is-selected')
+    expect(screen.getByRole('button', { name: /^预览 ISTP .*插画$/ })).toHaveClass('is-selected')
     fireEvent.click(screen.getByRole('button', { name: '预览 INTJ 分析家插画' }))
     expect(screen.getByRole('button', { name: '预览 INTJ 分析家插画' })).toHaveAttribute('aria-pressed', 'true')
-    expect(screen.getByText('正在预览 · 本命人格 ENFJ')).toBeInTheDocument()
+    expect(screen.getByText('正在预览 · 本命人格 ISTP')).toBeInTheDocument()
   })
 
   it('accepts a custom city and shows it in the deterministic report', () => {
@@ -55,7 +63,7 @@ describe('application flow', () => {
     fireEvent.click(screen.getByRole('button', { name: /生成我的命运图谱/ }))
     selectDetailedReport()
     expect(within(screen.getByRole('region', { name: '详细报告' })).getByText(/测试城/)).toBeInTheDocument()
-    expect(screen.getByText(/2002-10-02T17:00:00/)).toBeInTheDocument()
+    expect(screen.getByText(/1997-07-24T09:45:00/)).toBeInTheDocument()
   })
 
   it('creates a custom city from an unmatched search and prefills its name', () => {

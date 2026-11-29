@@ -15,7 +15,7 @@ describe('online lookup consent and selection', () => {
     expect(fetcher).not.toHaveBeenCalled()
     fireEvent.click(screen.getByRole('button', { name: '联网搜索' }))
     const option = await screen.findByRole('button', { name: '使用联网地点：宁德市 中国·福建省' })
-    expect(screen.getByRole('button', { name: '选择出生城市' })).toHaveTextContent('广州')
+    expect(screen.getByRole('button', { name: '选择出生城市' })).toHaveTextContent('成都')
     fireEvent.click(option)
     expect(screen.getByLabelText('自定义城市名称')).toHaveValue('宁德市')
     expect(screen.getByLabelText('纬度')).toHaveValue(26.66167)

@@ -8,10 +8,10 @@ import { generateDestinyReport } from './engines/report'
 import { type BirthInput, type DestinyReport } from './types'
 
 const initial: BirthInput = {
-  date: '2002-10-03',
-  time: '02:00',
-  placeId: 'guangzhou',
-  mbti: 'ENFJ',
+  date: '1997-07-24',
+  time: '18:45',
+  placeId: 'chengdu',
+  mbti: 'ISTP',
   focus: 'growth',
 }
 

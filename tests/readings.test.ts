@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { generateDestinyReport, birthInputSchema } from '../src/engines/report'
 
-const sample = { date: '2002-10-03', time: '02:00', placeId: 'guangzhou', mbti: 'ENFJ' as const, startMonth: '2026-10' }
+const sample = { date: '1997-07-24', time: '18:45', placeId: 'chengdu', mbti: 'ISTP' as const, startMonth: '2026-10' }
 const now = new Date('2026-10-09T12:00:00Z')
 
 describe('detailed monthly and yearly readings', () => {
@@ -10,7 +10,7 @@ describe('detailed monthly and yearly readings', () => {
     expect(report.yearlyTimeline.map((year) => year.year)).toEqual([2026, 2027, 2028, 2029, 2030])
     expect(report.yearlyTimeline.map((year) => year.personalYear)).toEqual([5, 6, 7, 8, 9])
     expect(report.yearlyTimeline[0].tarot.number).toBe(14)
-    expect(report.yearlyTimeline[1].tarot.number).toBe(6)
+    expect(report.yearlyTimeline[1].tarot.number).toBe(15)
     for (const year of report.yearlyTimeline) {
       expect(year.quarters).toHaveLength(4)
       expect(year.quarters.flatMap((quarter) => quarter.months).map((month) => month.month)).toEqual(

@@ -31,7 +31,7 @@ npm install
 npm run dev
 ```
 
-要求 Node.js 20+。打开 Vite 输出的本地 URL。公开测试样例已预填：`2002-10-03 02:00 / 广州 / ENFJ`。
+要求 Node.js 20+。打开 Vite 输出的本地 URL。虚构演示样例已预填：`1997-07-24 18:45 / 成都 / ISTP`。
 
 ## 开发与测试
 
